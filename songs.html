@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamil Songs</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .songs-container {
+            max-width: 800px;
+            padding: 30px;
+        }
+
+        .songs-list {
+            display: grid;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .song-card {
+            background: linear-gradient(135deg, #fff 0%, #ffe6f0 100%);
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255, 105, 180, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+        }
+
+        .song-icon {
+            font-size: 40px;
+            min-width: 50px;
+        }
+
+        .song-info h3 {
+            color: #ff69b4;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .song-info p {
+            color: #888;
+            font-size: 16px;
+        }
+
+        .loading {
+            text-align: center;
+            color: #ff69b4;
+            font-size: 20px;
+            margin: 50px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-background"></div>
+    <div class="card songs-container">
+        <h1>Our Favorites 💖</h1>
+        <div id="songs-list" class="songs-list">
+            <div class="loading">Loading songs... 💕</div>
+        </div>
+        <button class="back-btn" onclick="window.location.href='gifts.html'">Back to Gifts 💝</button>
+    </div>
+
+    <script>
+        const tamilSongs = [
+            {
+                name: "Bodhai Kanname",
+                link: "https://open.spotify.com/track/4qIMmEjV8gaEsfZML9LALx"
+            },
+            {
+                name: "Innum Konja Neram",
+                link: "https://open.spotify.com/track/5KJSI1MjQeXEBHBYMjgP41"
+            },
+            {
+                name: "Pirai Thedum",
+                link: "https://open.spotify.com/track/4Dd5XLOdAAmURIZSLThPvH"
+            },
+            {
+                name: "Kadhale Kadhale",
+                link: "https://open.spotify.com/track/3THVNKs3bdQekA02kK1hWD?si=Tokpe_RkQoyM1llNoyL8YA"
+            }
+        ];
+
+        setTimeout(() => {
+            displaySongs(tamilSongs);
+        }, 1000);
+
+        function displaySongs(songs) {
+            const container = document.getElementById('songs-list');
+            container.innerHTML = songs.map(song => `
+                <div class="song-card" onclick="window.open('${song.link}', '_blank')">
+                    <div class="song-icon">🎵</div>
+                    <div class="song-info">
+                        <h3>${song.name}</h3>
+                    </div>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
